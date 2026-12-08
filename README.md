@@ -70,3 +70,14 @@ Notebooks 02 and 03 download three small NLTK data files the first time they run
 ## Clean data (`clean_reviews.csv.gz`)
 
 One row per review (57,857 rows, 31 columns), each matched to exactly one update window, with the original text, cleaned text (`clean_text`), standardized words (`tokens`), before/after labels, days from the update, and reviewer details. See the data dictionary at the end of `02_clean.ipynb`.
+
+## How to Download the Cleaned Data:
+1. Clone the repo
+git clone https://github.com/tsankar13/steam-review-sentiment.git
+cd steam-review-sentiment
+pip install -r requirements.txt
+
+2. Inside a notebook
+import pandas as pd
+reviews = pd.read_csv("../data/processed/clean_reviews.csv.gz")
+reviews[["review", "clean_text", "tokens"]] = reviews[["review", "clean_text", "tokens"]].fillna("")
