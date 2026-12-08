@@ -1,0 +1,17 @@
+label,n_before,n_after,p_before,p_after,change,ci_low,ci_high,p_bonferroni,result
+Helldivers 2: Into the Unjust,4520,8253,0.829,0.7,-0.129,-0.143,-0.114,0.0,Significant decrease
+Cities: Skylines II: Bridges & Ports,217,773,0.553,0.436,-0.117,-0.192,-0.042,0.036,Significant decrease
+Manor Lords: Update 5,324,471,0.861,0.794,-0.067,-0.12,-0.015,0.245,No significant change
+Cities: Skylines II: Quays & Piers Patch,286,339,0.563,0.531,-0.032,-0.11,0.046,1.0,No significant change
+Enshrouded: Wake of the Water,236,1112,0.852,0.825,-0.027,-0.078,0.023,1.0,No significant change
+Phasmophobia: Tanglewood Rework,948,1331,0.946,0.92,-0.027,-0.047,-0.006,0.22,No significant change
+Satisfactory: 1.0 Release,746,8192,0.987,0.966,-0.021,-0.03,-0.012,0.036,Significant decrease
+Enshrouded: Pact of the Flame,436,1037,0.869,0.857,-0.012,-0.05,0.026,1.0,No significant change
+No Man's Sky: Relics,478,830,0.923,0.913,-0.009,-0.04,0.021,1.0,No significant change
+Phasmophobia: Chronicle,1270,2306,0.938,0.93,-0.008,-0.025,0.009,1.0,No significant change
+Satisfactory: Update 1.1,764,1367,0.973,0.972,-0.0,-0.015,0.014,1.0,No significant change
+Helldivers 2: Heart of Democracy,2851,9272,0.857,0.858,0.001,-0.014,0.016,1.0,No significant change
+Palworld: Tides of Terraria,491,1585,0.927,0.929,0.002,-0.024,0.028,1.0,No significant change
+Manor Lords: Update 4,770,569,0.842,0.845,0.004,-0.036,0.043,1.0,No significant change
+Palworld: Feybreak,937,2488,0.937,0.944,0.007,-0.011,0.025,1.0,No significant change
+No Man's Sky: Worlds Part II,392,2266,0.903,0.921,0.018,-0.013,0.049,1.0,No significant change

@@ -37,9 +37,10 @@ All public, no API keys needed.
 
 ```
 data/raw/          raw API responses (reviews, news, store, steamspy)
-data/processed/    steam.db (SQLite)
-notebooks/         01_collect.ipynb, 02_analysis.ipynb
-figures/           figures used in the report
+data/processed/    steam.db (SQLite) and clean_reviews.csv.gz (clean, analysis-ready reviews)
+notebooks/         01_collect.ipynb, 02_clean.ipynb, 03_analysis.ipynb
+figures/           figures used in the report (made by 03_analysis.ipynb)
+tables/            summary tables used in the report (made by 03_analysis.ipynb)
 ```
 
 ## How to run
@@ -49,7 +50,15 @@ pip install -r requirements.txt
 ```
 
 1. `notebooks/01_collect.ipynb`: downloads all data and builds `data/processed/steam.db`. Every download is cached, so re-running skips files that already exist.
-2. `notebooks/02_analysis.ipynb`: cleaning, statistical tests, topic modeling, figures. Reads only from `steam.db`.
+2. `notebooks/02_clean.ipynb`: builds one clean, analysis-ready table of reviews (no analysis) and saves it to `data/processed/clean_reviews.csv.gz`. The notebook ends with a data dictionary describing every column. Load it with:
+   ```python
+   import pandas as pd
+   reviews = pd.read_csv("../data/processed/clean_reviews.csv.gz")
+   reviews[["review", "clean_text", "tokens"]] = reviews[["review", "clean_text", "tokens"]].fillna("")
+   ```
+3. `notebooks/03_analysis.ipynb`: regex text cleaning, two-proportion z-tests (H1), NLTK tokenizing, stop words, lemmatizing and word frequencies, keyword complaint themes (H2), a TF-IDF + Naive Bayes text sentiment classifier with an ROC curve, figures, and tables. Reads only from `steam.db`, so it never calls an API.
+
+Notebooks 02 and 03 download three small NLTK data files the first time they run.
 
 ## Database tables
 
@@ -57,3 +66,7 @@ pip install -r requirements.txt
 - `updates`: one row per studied update, with review window start and end
 - `news`: official Steam announcements per game
 - `reviews`: one row per English review
+
+## Clean data (`clean_reviews.csv.gz`)
+
+One row per review (57,857 rows, 31 columns), each matched to exactly one update window, with the original text, cleaned text (`clean_text`), standardized words (`tokens`), before/after labels, days from the update, and reviewer details. See the data dictionary at the end of `02_clean.ipynb`.
