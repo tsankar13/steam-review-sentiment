@@ -1,6 +1,6 @@
 # steam-review-sentiment
 
-STA141B Final Project: **Before and After the Patch: Measuring Player Sentiment Around Steam Game Updates**
+STA141B Final Project: **How Do Major Game Updates Affect Player Sentiment on Steam?**
 
 ## Research question
 
